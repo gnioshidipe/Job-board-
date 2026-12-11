@@ -1,0 +1,18 @@
+{
+  "name": "job-board",
+  "version": "1.0.0",
+  "description": "Job board: post referral job links, they show on the public page newest-first",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "express": "^4.22.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

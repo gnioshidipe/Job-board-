@@ -1,0 +1,20 @@
+# Render Blueprint: one web service built from the Dockerfile, with a disk so jobs are kept.
+services:
+  - type: web
+    name: job-board
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/config
+    disk:
+      name: job-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false        # Render asks you to type it in during setup
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SITE_NAME
+        value: Remote Job Board
+      - key: SITE_TAGLINE
+        value: Hand-picked remote and AI-training jobs, updated regularly.

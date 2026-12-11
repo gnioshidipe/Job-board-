@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · Job Board</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="/" target="_blank">← View public site</a>
+      <button id="logout" class="btn ghost small hidden">Log out</button>
+    </div>
+
+    <!-- Login -->
+    <section id="loginBox" class="panel hidden" style="max-width:420px;margin:60px auto">
+      <h2>Admin login</h2>
+      <form id="loginForm">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+        <div style="margin-top:14px"><button class="btn" type="submit">Log in</button></div>
+        <div id="loginMsg" class="msg err"></div>
+      </form>
+    </section>
+
+    <div id="app" class="hidden">
+      <!-- Add / edit job -->
+      <section class="panel">
+        <h2 id="formTitle">Post a new job</h2>
+        <form id="fetchForm">
+          <label for="url">Job link (with your referral code)</label>
+          <div class="row">
+            <input id="url" type="url" placeholder="https://jobs.example.com/apply/123?ref=YOURCODE" required>
+            <button id="fetchBtn" class="btn" type="submit" style="flex:none">Fetch details</button>
+          </div>
+          <div id="fetchMsg" class="msg"></div>
+        </form>
+
+        <form id="jobForm" class="editor hidden">
+          <div>
+            <label for="title">Job title</label>
+            <input id="title" type="text" required>
+            <div class="row">
+              <div><label for="company">Company / platform</label><input id="company" type="text"></div>
+              <div><label for="location">Location</label><input id="location" type="text" placeholder="e.g. Remote"></div>
+            </div>
+            <div class="row">
+              <div><label for="pay">Pay</label><input id="pay" type="text" placeholder="e.g. $40–60 / hour"></div>
+              <div><label for="type">Job type</label><input id="type" type="text" placeholder="e.g. contract, part-time"></div>
+            </div>
+            <label for="description">Short description (what visitors read before clicking)</label>
+            <textarea id="description" maxlength="2000"></textarea>
+            <label for="image">Preview image link</label>
+            <div class="row">
+              <input id="image" type="text" placeholder="Picture shown on the job card">
+              <button id="shotBtn" class="btn ghost" type="button" style="flex:none">Use page screenshot</button>
+            </div>
+            <input id="icon" type="hidden">
+            <input id="host" type="hidden">
+            <div style="margin-top:18px;display:flex;gap:10px">
+              <button id="saveBtn" class="btn" type="submit">Publish job</button>
+              <button id="cancelBtn" class="btn ghost" type="button">Cancel</button>
+            </div>
+            <div id="saveMsg" class="msg"></div>
+          </div>
+          <div>
+            <label>Live preview</label>
+            <div id="preview"></div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Existing jobs -->
+      <section class="panel admin-list">
+        <h2>Posted jobs <span id="total" style="color:var(--muted);font-weight:400"></span></h2>
+        <div id="list"></div>
+      </section>
+    </div>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>
